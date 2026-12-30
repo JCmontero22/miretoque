@@ -1,0 +1,10 @@
+<?php use App\Models\Servicio; $usadas = array_intersect_key(Servicio::CATEGORIAS, array_flip(explode(',', implode(',', array_column($salones, 'categorias'))))); ?>
+<section class="hero"><div class="wrap"><div class="t"><h1>Reserva tu cita de belleza</h1><p>Uñas, cabello, cejas y más. Elige tus servicios, quién te atiende y la hora.</p>
+<div class="find"><?= icono('find') ?><input id="buscar" type="search" placeholder="Salón, zona o servicio" aria-label="Busca un salón" autocomplete="off"></div></div></div><?= parte('tocador') ?></section>
+<section class="sec wrap"><h2>Salones y spas</h2>
+<?php if (count($usadas) > 1): ?><div class="filt" id="estados"><button data-estado="" aria-pressed="true">Todos</button><?php foreach ($usadas as $k => $n): ?><button data-estado="<?= $k ?>" aria-pressed="false"><?= $n ?></button><?php endforeach ?></div><?php endif ?>
+<div class="cards" id="lista"><?php foreach ($salones as $b): ?>
+<a class="card" href="<?= url('/' . e($b['slug'])) ?>" data-es="<?= e(str_replace(',', ' ', $b['categorias'])) ?>" data-texto="<?= e("{$b['nombre']} {$b['ciudad']} {$b['direccion']} {$b['servicios']} " . implode(' ', array_intersect_key(Servicio::CATEGORIAS, array_flip(explode(',', $b['categorias']))))) ?>"><?= parte('mono', ['b' => $b]) ?><span><h3><?= e($b['nombre']) ?></h3><small><?= e(implode(', ', array_filter([$b['ciudad'], $b['direccion']]))) ?></small><small><?= e(implode(', ', array_intersect_key(Servicio::CATEGORIAS, array_flip(explode(',', $b['categorias']))))) ?></small><small>Servicios desde <?= dinero($b['desde']) ?></small></span><?= icono('next') ?></a>
+<?php endforeach ?></div>
+<p class="mute" id="vacio" style="margin-top:16px" <?= $salones ? 'hidden' : '' ?>><?= $salones ? 'Ningún salón coincide con tu búsqueda.' : 'Todavía no hay salones con servicios y equipo registrados.' ?></p></section>
+<section class="own sec"><div class="wrap"><div><h2>¿Tienes un salón o spa de uñas?</h2><p>Registra tu equipo, servicios, horarios y precios, y comparte tu enlace para recibir citas.</p></div><a class="btn" href="<?= url('/registro') ?>">Registrar mi salón</a></div></section>

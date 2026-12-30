@@ -1,0 +1,1 @@
+<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="13" fill="var(--rosa)"/><path d="M8.500 20v-7.500C8.500 8.400 10.700 5 13 5s4.500 3.400 4.500 7.500V20q-4.500 2.200-9 0z" fill="var(--bg)"/><path d="M8.500 16.200q4.500-3.400 9 0V20q-4.500 2.200-9 0z" fill="var(--pri)"/></svg>
